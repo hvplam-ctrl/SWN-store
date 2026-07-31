@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang web của SWN STORE</title>
+    <style>
+        body {
+            background-color: black;
+            color: cyan;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Canvas làm nền cho tuyết rơi */
+        #snowflake-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Giúp bấm xuyên qua tuyết vào các nút */
+            z-index: 9999;
+        }
+
+        button {
+            background-color: cyan;
+            color: black;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #00cccc;
+            transform: scale(1.05);
+        }
+
+        a {
+            text-decoration: none;
+        }
+        /* Hiệu ứng chữ 7 màu đổi màu liên tục */
+/* Hiệu ứng chữ 7 màu đổi màu liên tục */
+.rainbow-text {
+    /* Tạo dải 7 màu sắc cầu vồng */
+    background: linear-gradient(
+        90deg, 
+        #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000
+    );
+    background-size: 400% 100%; /* Kéo dài dải màu để chuyển động mượt */
+    
+    /* Cắt dải màu theo khuôn của chữ */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Bật hoạt họa chuyển màu liên tục (chạy trong 3 giây, lặp vô tận) */
+    animation: rainbowAnimation 3s linear infinite;
+    
+    font-weight: bold;
+}
+
+/* Định nghĩa chuyển động trượt dải màu */
+@keyframes rainbowAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Định nghĩa chuyển động trượt dải màu */
+@keyframes rainbowAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Canvas chứa tuyết rơi -->
+    <canvas id="snowflake-canvas"></canvas>
+
+    <h1 class="rainbow-text"> SWN VN STORE🛒</h1>
+
+    <a href="https://www.tiktok.com/@top2m0" target="_blank">
+        <button style="cursor: pointer;">
+            THÔNG TIN & LIÊN HỆ
+        </button>
+    </a>
+
+    <h1 class="rainbow-text">STORE🛒</h1>
+
+    <a href="https://cdn.discordapp.com/attachments/1526789066689871935/1531093716125618317/GVN_FPS.exe?ex=6a6a98a4&is=6a694724&hm=9c111d03531e3c2209dc8996ba884704390100ff8bb5dc4eab174459fdcee242&" target="_blank">
+        <button style="cursor: pointer;">
+            FAKE FPS FREE FIRE MSI & BLUESTACK
+        </button>
+    </a>
+
+    <a href="https://cdn.discordapp.com/attachments/1526787994424705126/1526822576436023477/reg_mouse_by_sagnx.rar?ex=6a659ad5&is=6a644955&hm=5c366f87d0ccabedd5707ffa91229a932ec88db529aaad36d2af8ff30cdaab8a&" target="_blank">
+        <button style="cursor: pointer;">
+            REGMOUSE SENSI TWEAK MSI
+        </button>
+    </a>
+
+    <!-- Script tạo hiệu ứng tuyết rơi -->
+    <script>
+        const canvas = document.getElementById('snowflake-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const numFlakes = 80; // Số lượng hạt tuyết
+        const flakes = [];
+
+        for (let i = 0; i < numFlakes; i++) {
+            flakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 3 + 1,
+                speed: Math.random() * 1 + 0.5,
+                wind: Math.random() * 0.5 - 0.25,
+                opacity: Math.random() * 0.8 + 0.2
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < numFlakes; i++) {
+                const f = flakes[i];
+
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.fill();
+
+                f.y += f.speed;
+                f.x += f.wind;
+
+                // Nếu tuyết rơi khỏi màn hình thì quay lại từ trên xuống
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+    <a href="https://cdn.discordapp.com/attachments/1526787994424705126/1528099630930333816/SagnX_TWEAK.bat?ex=6a65a2ee&is=6a64516e&hm=5ffaa9270f5220037ab03eeedf49989ae1e5109ccf16dbe48404d6e00e6f50dc&"  target="_blank" style="text-decoration: none;">
+    <button style="cursor: pointer;">
+       <strong>TWEAK OPTIMIZE MSI APP PLAYER 5</strong>
+    </a>
+</button>
+    <a href="https://www.mediafire.com/file/fzyj7g8d3ahf6gm/Nova+Launcher-Prime+Final.apk/file" target="_blank" style="text-decoration: none;">
+    <button style="cursor: pointer;">
+        <strong>NOVA TLAUNCHER FOR MSI & BLUESTACK</strong> 
+    </button>
+    <h1 class="rainbow-text">FILE MOD SKIN FOR MSI & BLUESTACK</h1>
+    <a href="https://www.mediafire.com/file/zhuzn0bjon3a150/KEN_MOD_Z_V3_2_QUAI_NHAN_HU_KHONG_FF_THUONG_ADR.zip/file" target="_blank" style="text-decoration: none;">
+        <button style="cursor: pointer;">
+            <strong>MOD SKIN VER 1</strong>
+        </button>
+    </a>
+    <a href="https://www.mediafire.com/file/z160joejbgh72s9/KEN_MOD_Z_OB53_V4_IGNIS_AO_BRAZIL_NHAT_QUYEN_FF_THUONG_ADR.zip/file" target="_blank" style="text-decoration: none;"></a>
+     <button style="cursor: pointer;">
+        <strong>MOD SKIN VER 2</strong>
+     </button>
+    <a href="https://www.mediafire.com/file/16esd6nok94pcs9/KEN_MOD_Z_V6_PX_THANH_PHONG_FF_THUONG_ADR+(1).zip/file" target="_blank" style="text-decoration: none;"></a>
+     <button style="cursor: pointer;">
+        <strong>MOD SKIN VER 3</strong>
+     </button>
+
+</body>
+</html>
